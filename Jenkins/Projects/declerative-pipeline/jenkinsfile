@@ -4,16 +4,6 @@ pipeline {
         cron('0 3 * * 1-5')
     }
 
-    parameters {
-        string(name: 'branch', defaultValue: 'main', description: 'Branch to fetch for the pipeline')
-    }
-
-    stages {
-        stage('SCM'){
-            steps{
-                git branch: 'main', url: 'https://github.com/FeynmanFan/declarative-pipelines.git'
-            }
-        }
         stage('build') {
             steps {
                 echo 'build the code'
